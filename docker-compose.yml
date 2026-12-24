@@ -1,0 +1,43 @@
+services:
+  db:
+    image: mysql:8
+    environment:
+      MYSQL_DATABASE: wp
+      MYSQL_USER: wp
+      MYSQL_PASSWORD: labpass
+      MYSQL_ROOT_PASSWORD: labroot
+    volumes:
+      - db_data:/var/lib/mysql
+    networks:
+      - lab
+
+  wordpress:
+    image: wordpress:latest
+    depends_on:
+      - db
+    ports:
+      - "127.0.0.1:8080:80" # localhost only
+    environment:
+      WORDPRESS_DB_HOST: db
+      WORDPRESS_DB_NAME: wp
+      WORDPRESS_DB_USER: wp
+      WORDPRESS_DB_PASSWORD: labpass
+    volumes:
+      - ./owasp-lab:/var/www/html/wp-content/plugins/owasp-lab
+    networks:
+      - lab
+
+  internal-meta:
+    image: nginx:alpine
+    # No published ports: reachable only from inside the Docker network
+    volumes:
+      - ./flag:/usr/share/nginx/html:ro
+    networks:
+      - lab
+
+volumes:
+  db_data:
+
+networks:
+  lab:
+    driver: bridge

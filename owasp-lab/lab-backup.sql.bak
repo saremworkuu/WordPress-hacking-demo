@@ -1,0 +1,4 @@
+-- Fake Lab Database Backup (DO NOT USE IN PRODUCTION)
+-- Generated for OWASP A05 Security Misconfiguration Lab
+INSERT INTO wp_lab_secrets (label, value) VALUES ('a05_flag', 'FLAG{a05_config_leak}');
+INSERT INTO wp_users_fake (user_login, user_email) VALUES ('admin', 'a@lab.test'), ('bob', 'bob@lab.test');

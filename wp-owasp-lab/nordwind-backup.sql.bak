@@ -1,0 +1,3 @@
+-- Nordwind Outdoor Gear Fake Backup (Lab Only)
+INSERT INTO wp_lab_secrets (label, value) VALUES ('a05_flag', 'FLAG{a05_config_leak}');
+INSERT INTO wp_users_fake (user_login, role) VALUES ('jordan.ferris', 'administrator'), ('maya.chen', 'editor');
